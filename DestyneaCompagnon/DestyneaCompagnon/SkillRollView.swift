@@ -22,7 +22,6 @@ struct SkillRollView: View {
         }
     }
     
-    @ViewBuilder
     private var content: some View {
         Form {
             skillSection
@@ -33,17 +32,20 @@ struct SkillRollView: View {
     
     private var skillSection: some View {
         Section("Compétence") {
-            Stepper("Score :", value: $viewModel.score, in: 1...100)
+            Stepper("Score : \(viewModel.score)", value: $viewModel.score, in: 1...100)
             Button("Lancer le d100", action: {
                 viewModel.roll()
             })
         }
     }
     
+    @ViewBuilder
     private var resultSection: some View {
-        Section("Résultat") {
-            if let result = viewModel.lastResult {
-                LabeledContent("Rang", value: result.outcome.displayName)
+        if let result = viewModel.lastResult {
+            Section("Résultat") {
+                LabeledContent("Issue", value: result.outcome.displayName)
+                LabeledContent("Dé", value: "\(result.roll)")
+                LabeledContent("Pièce gagnée", value: result.earnedCoin?.displayName ?? "Aucune")
             }
         }
     }
