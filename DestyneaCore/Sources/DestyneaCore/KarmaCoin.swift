@@ -5,10 +5,10 @@
 //  Created by Willy Kim on 15/10/2026.
 //
 
-enum KarmaCoin {
+public enum KarmaCoin: CaseIterable, Sendable {
     case copper, silver, gold
     
-    var bonus: Int {
+    public var bonus: Int {
         switch self {
         case .copper: 3
         case .silver: 5
@@ -16,7 +16,7 @@ enum KarmaCoin {
         }
     }
     
-    var purseLimit: Int {
+    public var purseLimit: Int {
         switch self {
         case .copper: 3
         case .silver: 2
@@ -24,7 +24,7 @@ enum KarmaCoin {
         }
     }
     
-    static func earned(roll: D100, score: Int) -> KarmaCoin? {
+    public static func earned(roll: D100, score: Int) -> KarmaCoin? {
         let result = Check.resolve(roll: roll, score: score)
         guard result == .failure || result == .criticalFailure else { return nil }
         

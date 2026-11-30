@@ -5,19 +5,21 @@
 //  Created by Willy Kim on 16/10/2026.
 //
 
-enum KarmaPurseError: Error, Equatable {
+public enum KarmaPurseError: Error, Equatable {
     case coinNotOwned(KarmaCoin)
 }
 
-struct KarmaPurse {
+public struct KarmaPurse: Sendable {
     private var coins: [KarmaCoin] = []
+
+    public init() {}
     
-    mutating func add(_ coin: KarmaCoin) {
+    public mutating func add(_ coin: KarmaCoin) {
         guard count(of: coin) < coin.purseLimit else { return }
         coins.append(coin)
     }
     
-    mutating func spend(_ requested: [KarmaCoin]) throws -> Int {
+    public mutating func spend(_ requested: [KarmaCoin]) throws -> Int {
         var remaining = coins
         var total = 0
 
@@ -31,11 +33,11 @@ struct KarmaPurse {
         return total
     }
     
-    mutating func loseUnusedCoins() {
+    public mutating func loseUnusedCoins() {
         coins.removeAll()
     }
     
-    func count(of coin: KarmaCoin) -> Int {
+    public func count(of coin: KarmaCoin) -> Int {
         return coins.count(where: { $0 == coin })
     }
 }
