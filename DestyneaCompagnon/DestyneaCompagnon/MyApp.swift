@@ -8,8 +8,15 @@ struct MyApp: App {
 
     var body: some Scene {
         WindowGroup {
-            BestiaryView(viewModel: makeBestiaryViewModel())
-                .environment(router)
+            TabView {
+                Tab("Bestiaire", systemImage: "book") {
+                    BestiaryView(viewModel: makeBestiaryViewModel())
+                }
+                Tab("Jet", systemImage: "dice") {
+                    SkillRollView(viewModel: SkillRollViewModel())
+                }
+            }
+            .environment(router)
         }
     }
 
